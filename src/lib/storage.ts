@@ -125,7 +125,7 @@ export function getSettings(): BackuplySettings {
       const parsed = JSON.parse(raw);
       return {
         taaaacCoreUrl: parsed.taaaacCoreUrl || process.env.TAAAAC_CORE_URL || "https://taaaac.eu",
-        backupSecretToken: parsed.backupSecretToken || process.env.BACKUPLY_SECRET_TOKEN || "taaaac-backuply-secure-token",
+        backupSecretToken: parsed.backupSecretToken || process.env.BACKUPLY_SECRET_TOKEN || "",
         qnapStoragePath: parsed.qnapStoragePath || getBackupsDirectory(),
         autoBackupEnabled: parsed.autoBackupEnabled !== undefined ? parsed.autoBackupEnabled : true,
         autoBackupTime: parsed.autoBackupTime || "03:00",
@@ -146,7 +146,7 @@ export function getSettings(): BackuplySettings {
 
   return {
     taaaacCoreUrl: process.env.TAAAAC_CORE_URL || "https://taaaac.eu",
-    backupSecretToken: process.env.BACKUPLY_SECRET_TOKEN || "taaaac-backuply-secure-token",
+    backupSecretToken: process.env.BACKUPLY_SECRET_TOKEN || "",
     qnapStoragePath: getBackupsDirectory(),
     autoBackupEnabled: true,
     autoBackupTime: "03:00",

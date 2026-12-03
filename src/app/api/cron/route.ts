@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
 
   // Se richiesto il trigger manuale/esterno, verifichiamo il token se fornito o consentito
   const settings = getSettings();
-  if (settings.backupSecretToken && token && token !== settings.backupSecretToken) {
+  if (!settings.backupSecretToken || !token || token !== settings.backupSecretToken) {
     return NextResponse.json({ ok: false, error: "Token non valido" }, { status: 401 });
   }
 
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
   const settings = getSettings();
   const token = req.headers.get("x-backuply-token");
 
-  if (settings.backupSecretToken && token && token !== settings.backupSecretToken) {
+  if (!settings.backupSecretToken || !token || token !== settings.backupSecretToken) {
     return NextResponse.json({ ok: false, error: "Token non valido" }, { status: 401 });
   }
 
